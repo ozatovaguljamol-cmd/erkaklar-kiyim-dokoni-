@@ -1,0 +1,1423 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GENTLEMAN - Erkaklar Kiyim Do'koni</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=DM+Sans:wght@300;400;500;700&family=Cormorant+Garamond:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+--bg-primary:#0A0A0A;--bg-secondary:#141414;--bg-tertiary:#1A1A1A;--bg-card:#1E1E1E;
+--text-primary:#FFFFFF;--text-secondary:#B0B0B0;--text-muted:#666666;
+--accent:#C9A84C;--accent-hover:#D4B85C;--accent-light:rgba(201,168,76,.15);
+--danger:#E74C3C;--success:#27AE60;
+--glass:rgba(255,255,255,.05);--glass-border:rgba(255,255,255,.1);
+--shadow:0 8px 32px rgba(0,0,0,.3);--shadow-lg:0 16px 48px rgba(0,0,0,.5);
+--radius:12px;--radius-lg:20px;--transition:.3s cubic-bezier(.4,0,.2,1);
+}
+[data-theme="light"]{
+--bg-primary:#F5F5F5;--bg-secondary:#FFFFFF;--bg-tertiary:#EEEEEE;--bg-card:#FFFFFF;
+--text-primary:#1A1A1A;--text-secondary:#555555;--text-muted:#999999;
+--glass:rgba(0,0,0,.03);--glass-border:rgba(0,0,0,.08);
+--shadow:0 8px 32px rgba(0,0,0,.1);--shadow-lg:0 16px 48px rgba(0,0,0,.15);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:var(--bg-primary);color:var(--text-primary);line-height:1.6;overflow-x:hidden;transition:background var(--transition),color var(--transition);}
+h1,h2,h3,h4{font-family:'Playfair Display',serif;font-weight:700;line-height:1.2;}
+h1{font-size:clamp(2rem,5vw,4rem);}h2{font-size:clamp(1.5rem,3vw,2.5rem);}
+h3{font-size:clamp(1.2rem,2vw,1.8rem);}h4{font-size:1.2rem;}
+p{color:var(--text-secondary);}a{text-decoration:none;color:inherit;}
+img{max-width:100%;height:auto;display:block;}
+button{cursor:pointer;border:none;font-family:inherit;font-size:inherit;}
+input,select,textarea{font-family:inherit;font-size:inherit;}
+.container{max-width:1400px;margin:0 auto;padding:0 20px;}
+
+/* Banner */
+.announcement-banner{background:linear-gradient(90deg,var(--accent),var(--accent-hover));color:#0A0A0A;padding:10px 0;overflow:hidden;font-weight:500;font-size:.9rem;}
+.announcement-banner .marquee{display:flex;animation:marquee 30s linear infinite;white-space:nowrap;}
+.announcement-banner .marquee span{margin-right:100px;}
+@keyframes marquee{0%{transform:translateX(0);}100%{transform:translateX(-50%);}}
+
+/* Header */
+.header{position:sticky;top:0;z-index:1000;background:var(--glass);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid var(--glass-border);padding:15px 0;transition:all var(--transition);}
+.header.scrolled{padding:10px 0;box-shadow:var(--shadow);}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:20px;}
+.logo{font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:900;color:var(--accent);letter-spacing:2px;}
+.logo span{color:var(--text-primary);}
+.nav{display:flex;align-items:center;gap:30px;}
+.nav-links{display:flex;gap:25px;list-style:none;}
+.nav-links a{font-weight:500;font-size:.95rem;position:relative;transition:color var(--transition);}
+.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:2px;background:var(--accent);transition:width var(--transition);}
+.nav-links a:hover{color:var(--accent);}
+.nav-links a:hover::after{width:100%;}
+.header-actions{display:flex;align-items:center;gap:15px;}
+.search-box{position:relative;}
+.search-box input{background:var(--glass);border:1px solid var(--glass-border);border-radius:30px;padding:8px 40px 8px 16px;color:var(--text-primary);width:200px;transition:all var(--transition);}
+.search-box input:focus{outline:none;border-color:var(--accent);width:250px;}
+.search-box button{position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;color:var(--text-secondary);}
+.icon-btn{position:relative;background:var(--glass);border:1px solid var(--glass-border);border-radius:50%;width:42px;height:42px;display:flex;align-items:center;justify-content:center;color:var(--text-primary);transition:all var(--transition);}
+.icon-btn:hover{background:var(--accent);color:#0A0A0A;}
+.badge{position:absolute;top:-5px;right:-5px;background:var(--danger);color:#fff;border-radius:50%;width:20px;height:20px;font-size:.7rem;display:flex;align-items:center;justify-content:center;font-weight:700;}
+.hamburger{display:none;flex-direction:column;gap:5px;background:none;padding:8px;}
+.hamburger span{width:25px;height:2px;background:var(--text-primary);transition:all var(--transition);}
+.hamburger.active span:nth-child(1){transform:rotate(45deg) translate(5px,5px);}
+.hamburger.active span:nth-child(2){opacity:0;}
+.hamburger.active span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px);}
+
+/* Mobile Nav */
+.mobile-nav{position:fixed;top:0;right:-100%;width:300px;height:100vh;background:var(--bg-secondary);z-index:999;padding:80px 30px 30px;transition:right var(--transition);box-shadow:var(--shadow-lg);}
+.mobile-nav.active{right:0;}
+.mobile-nav ul{list-style:none;display:flex;flex-direction:column;gap:20px;}
+.mobile-nav a{font-size:1.1rem;font-weight:500;display:block;padding:10px 0;border-bottom:1px solid var(--glass-border);}
+.mobile-overlay{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.5);z-index:998;opacity:0;visibility:hidden;transition:all var(--transition);}
+.mobile-overlay.active{opacity:1;visibility:visible;}
+
+/* Hero */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;overflow:hidden;}
+.hero-bg{position:absolute;top:0;left:0;width:100%;height:120%;background:url('assets/images/hero.png') center/cover no-repeat;will-change:transform;}
+.hero-overlay{position:absolute;top:0;left:0;width:100%;height:100%;background:linear-gradient(180deg,rgba(10,10,10,.7) 0%,rgba(10,10,10,.9) 100%);}
+.hero-content{position:relative;z-index:2;text-align:center;max-width:900px;padding:0 20px;}
+.hero-badge{display:inline-block;background:var(--accent);color:#0A0A0A;padding:8px 24px;border-radius:30px;font-weight:600;font-size:.85rem;margin-bottom:20px;letter-spacing:1px;}
+.hero h1{color:#fff;margin-bottom:20px;animation:fadeUp 1s ease .3s both;}
+.hero h1 .highlight{color:var(--accent);display:inline-block;}
+.hero p{color:rgba(255,255,255,.8);font-size:clamp(1rem,2vw,1.3rem);margin-bottom:40px;animation:fadeUp 1s ease .6s both;}
+.hero-btns{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;animation:fadeUp 1s ease .9s both;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px);}to{opacity:1;transform:translateY(0);}}
+.btn{padding:14px 32px;border-radius:30px;font-weight:600;font-size:.95rem;transition:all var(--transition);display:inline-flex;align-items:center;gap:8px;}
+.btn-primary{background:var(--accent);color:#0A0A0A;}
+.btn-primary:hover{background:var(--accent-hover);transform:translateY(-2px);box-shadow:0 10px 30px rgba(201,168,76,.3);}
+.btn-outline{background:transparent;border:2px solid rgba(255,255,255,.3);color:#fff;}
+.btn-outline:hover{border-color:var(--accent);color:var(--accent);}
+.scroll-indicator{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);z-index:2;display:flex;flex-direction:column;align-items:center;gap:8px;color:rgba(255,255,255,.6);font-size:.8rem;animation:bounce 2s infinite;}
+.scroll-indicator .mouse{width:24px;height:40px;border:2px solid rgba(255,255,255,.4);border-radius:12px;position:relative;}
+.scroll-indicator .mouse::after{content:'';position:absolute;top:6px;left:50%;transform:translateX(-50%);width:4px;height:8px;background:var(--accent);border-radius:2px;animation:scrollDown 2s infinite;}
+@keyframes bounce{0%,100%{transform:translateX(-50%) translateY(0);}50%{transform:translateX(-50%) translateY(-10px);}}
+@keyframes scrollDown{0%{opacity:1;top:6px;}100%{opacity:0;top:24px;}}
+
+/* Sections */
+.section{padding:80px 0;}
+.section-header{text-align:center;margin-bottom:60px;}
+.section-header h2{margin-bottom:15px;}
+.section-header p{max-width:600px;margin:0 auto;font-size:1.05rem;}
+.section-header .line{width:60px;height:3px;background:var(--accent);margin:15px auto 0;border-radius:2px;}
+
+/* Categories */
+.categories-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;}
+.category-card{position:relative;border-radius:var(--radius-lg);overflow:hidden;aspect-ratio:3/4;cursor:pointer;transition:transform var(--transition);}
+.category-card:hover{transform:scale(1.03);}
+.category-card img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease;}
+.category-card:hover img{transform:scale(1.1);}
+.category-card .overlay{position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(10,10,10,.8) 100%);display:flex;flex-direction:column;justify-content:flex-end;padding:25px;}
+.category-card h3{color:#fff;font-size:1.4rem;margin-bottom:5px;}
+.category-card p{color:rgba(255,255,255,.7);font-size:.9rem;}
+
+/* Products */
+.filters-bar{display:flex;flex-wrap:wrap;gap:15px;margin-bottom:40px;padding:25px;background:var(--bg-card);border-radius:var(--radius-lg);border:1px solid var(--glass-border);}
+.filter-group{display:flex;flex-direction:column;gap:5px;flex:1;min-width:150px;}
+.filter-group label{font-size:.8rem;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:1px;}
+.filter-group select,.filter-group input{background:var(--bg-tertiary);border:1px solid var(--glass-border);border-radius:8px;padding:10px 14px;color:var(--text-primary);}
+.filter-group select:focus,.filter-group input:focus{outline:none;border-color:var(--accent);}
+.products-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:25px;}
+.product-card{background:var(--bg-card);border-radius:var(--radius-lg);overflow:hidden;border:1px solid var(--glass-border);transition:all var(--transition);position:relative;}
+.product-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg);border-color:var(--accent);}
+.product-card .image-wrapper{position:relative;aspect-ratio:3/4;overflow:hidden;}
+.product-card .image-wrapper img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease;}
+.product-card:hover .image-wrapper img{transform:scale(1.08);}
+.product-card .badge{position:absolute;top:15px;left:15px;padding:5px 12px;border-radius:5px;font-size:.75rem;font-weight:700;z-index:2;}
+.product-card .badge.new{background:var(--accent);color:#0A0A0A;}
+.product-card .badge.sale{background:var(--danger);color:#fff;}
+.product-card .actions{position:absolute;top:15px;right:15px;display:flex;flex-direction:column;gap:8px;opacity:0;transform:translateX(10px);transition:all var(--transition);z-index:2;}
+.product-card:hover .actions{opacity:1;transform:translateX(0);}
+.product-card .actions button{width:36px;height:36px;border-radius:50%;background:var(--bg-card);border:1px solid var(--glass-border);color:var(--text-primary);display:flex;align-items:center;justify-content:center;transition:all var(--transition);}
+.product-card .actions button:hover{background:var(--accent);color:#0A0A0A;}
+.product-card .actions button.wishlisted{color:var(--danger);}
+.product-card .info{padding:20px;}
+.product-card .info .category{font-size:.8rem;color:var(--accent);font-weight:600;text-transform:uppercase;letter-spacing:1px;margin-bottom:5px;}
+.product-card .info h4{margin-bottom:8px;font-size:1rem;}
+.product-card .info .rating{display:flex;align-items:center;gap:5px;margin-bottom:10px;font-size:.85rem;}
+.product-card .info .rating .stars{color:var(--accent);}
+.product-card .info .rating span{color:var(--text-muted);}
+.product-card .info .price{display:flex;align-items:center;gap:10px;}
+.product-card .info .price .current{font-size:1.2rem;font-weight:700;color:var(--accent);}
+.product-card .info .price .old{font-size:.9rem;color:var(--text-muted);text-decoration:line-through;}
+.product-card .info .add-cart{width:100%;margin-top:15px;padding:12px;background:var(--accent);color:#0A0A0A;border-radius:8px;font-weight:600;transition:all var(--transition);}
+.product-card .info .add-cart:hover{background:var(--accent-hover);transform:scale(1.02);}
+.no-products{text-align:center;padding:60px 20px;color:var(--text-muted);grid-column:1/-1;}
+
+/* Cart Sidebar */
+.cart-overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:1998;opacity:0;visibility:hidden;transition:all var(--transition);}
+.cart-overlay.active{opacity:1;visibility:visible;}
+.cart-sidebar{position:fixed;top:0;right:-420px;width:400px;max-width:90vw;height:100vh;background:var(--bg-secondary);z-index:1999;transition:right var(--transition);display:flex;flex-direction:column;box-shadow:var(--shadow-lg);}
+.cart-sidebar.active{right:0;}
+.cart-header{display:flex;align-items:center;justify-content:space-between;padding:20px;border-bottom:1px solid var(--glass-border);}
+.cart-header h3{font-size:1.3rem;}
+.cart-header .close-cart{background:none;color:var(--text-primary);font-size:1.5rem;}
+.cart-items{flex:1;overflow-y:auto;padding:20px;}
+.cart-item{display:flex;gap:15px;padding:15px 0;border-bottom:1px solid var(--glass-border);}
+.cart-item img{width:70px;height:90px;object-fit:cover;border-radius:8px;}
+.cart-item .details{flex:1;}
+.cart-item .details h4{font-size:.95rem;margin-bottom:4px;}
+.cart-item .details .meta{font-size:.8rem;color:var(--text-muted);margin-bottom:8px;}
+.cart-item .details .qty{display:flex;align-items:center;gap:10px;}
+.cart-item .details .qty button{width:28px;height:28px;border-radius:50%;background:var(--bg-tertiary);color:var(--text-primary);display:flex;align-items:center;justify-content:center;font-size:1rem;}
+.cart-item .details .qty span{font-weight:600;}
+.cart-item .details .item-price{font-weight:700;color:var(--accent);margin-top:5px;}
+.cart-item .remove{background:none;color:var(--text-muted);font-size:1.2rem;align-self:flex-start;}
+.cart-item .remove:hover{color:var(--danger);}
+.cart-empty{text-align:center;padding:40px 20px;color:var(--text-muted);}
+.cart-empty svg{width:80px;height:80px;margin-bottom:15px;opacity:.3;}
+.cart-footer{padding:20px;border-top:1px solid var(--glass-border);}
+.promo-row{display:flex;gap:10px;margin-bottom:15px;}
+.promo-row input{flex:1;background:var(--bg-tertiary);border:1px solid var(--glass-border);border-radius:8px;padding:10px 14px;color:var(--text-primary);}
+.promo-row button{padding:10px 20px;background:var(--accent);color:#0A0A0A;border-radius:8px;font-weight:600;font-size:.85rem;}
+.cart-total{display:flex;justify-content:space-between;font-size:1.2rem;font-weight:700;margin-bottom:15px;}
+.cart-total .amount{color:var(--accent);}
+.cart-footer .btn{width:100%;justify-content:center;}
+.discount-info{font-size:.85rem;color:var(--success);margin-bottom:10px;}
+
+/* Wishlist */
+.wishlist-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:20px;}
+.wishlist-item{background:var(--bg-card);border-radius:var(--radius);overflow:hidden;border:1px solid var(--glass-border);transition:all var(--transition);}
+.wishlist-item:hover{border-color:var(--accent);}
+.wishlist-item img{width:100%;aspect-ratio:3/4;object-fit:cover;}
+.wishlist-item .info{padding:15px;}
+.wishlist-item .info h4{font-size:.9rem;margin-bottom:5px;}
+.wishlist-item .info .price{color:var(--accent);font-weight:700;}
+.wishlist-item .actions-row{display:flex;gap:8px;margin-top:10px;}
+.wishlist-item .actions-row button{flex:1;padding:8px;border-radius:6px;font-size:.8rem;font-weight:600;}
+.wishlist-item .actions-row .add-cart{background:var(--accent);color:#0A0A0A;}
+.wishlist-item .actions-row .remove{background:var(--bg-tertiary);color:var(--text-primary);}
+.wishlist-empty{text-align:center;padding:40px;color:var(--text-muted);}
+
+/* About */
+.about{background:var(--bg-secondary);}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;}
+.about-image{border-radius:var(--radius-lg);overflow:hidden;aspect-ratio:4/5;}
+.about-image img{width:100%;height:100%;object-fit:cover;}
+.about-text h2{margin-bottom:20px;}
+.about-text p{margin-bottom:15px;font-size:1.05rem;}
+.counters{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:40px;}
+.counter{text-align:center;padding:20px;background:var(--bg-card);border-radius:var(--radius);border:1px solid var(--glass-border);}
+.counter .number{font-size:2.5rem;font-weight:900;color:var(--accent);font-family:'Playfair Display',serif;}
+.counter .label{font-size:.85rem;color:var(--text-muted);margin-top:5px;}
+
+/* Reviews */
+.reviews{background:var(--bg-tertiary);}
+.reviews-carousel{position:relative;overflow:hidden;}
+.reviews-track{display:flex;transition:transform .5s ease;}
+.review-card{min-width:100%;padding:40px;text-align:center;}
+.review-card .stars{color:var(--accent);font-size:1.3rem;margin-bottom:15px;}
+.review-card blockquote{font-size:1.15rem;font-style:italic;color:var(--text-primary);max-width:700px;margin:0 auto 20px;font-family:'Cormorant Garamond',serif;line-height:1.8;}
+.review-card .author{font-weight:600;color:var(--accent);}
+.review-card .role{font-size:.85rem;color:var(--text-muted);}
+.carousel-controls{display:flex;justify-content:center;gap:15px;margin-top:30px;}
+.carousel-controls button{width:45px;height:45px;border-radius:50%;background:var(--bg-card);border:1px solid var(--glass-border);color:var(--text-primary);display:flex;align-items:center;justify-content:center;transition:all var(--transition);}
+.carousel-controls button:hover{background:var(--accent);color:#0A0A0A;}
+.carousel-dots{display:flex;justify-content:center;gap:8px;margin-top:20px;}
+.carousel-dots .dot{width:10px;height:10px;border-radius:50%;background:var(--text-muted);opacity:.3;cursor:pointer;transition:all var(--transition);}
+.carousel-dots .dot.active{opacity:1;background:var(--accent);transform:scale(1.2);}
+
+/* Size Chart Modal */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:2000;display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:all var(--transition);padding:20px;}
+.modal-overlay.active{opacity:1;visibility:visible;}
+.modal{background:var(--bg-secondary);border-radius:var(--radius-lg);max-width:800px;width:100%;max-height:90vh;overflow-y:auto;padding:40px;position:relative;border:1px solid var(--glass-border);}
+.modal h2{margin-bottom:20px;}
+.modal .close-modal{position:absolute;top:15px;right:15px;background:none;color:var(--text-primary);font-size:1.5rem;}
+.size-table{width:100%;border-collapse:collapse;margin-bottom:30px;}
+.size-table th,.size-table td{padding:12px 15px;text-align:center;border:1px solid var(--glass-border);}
+.size-table th{background:var(--accent);color:#0A0A0A;font-weight:700;}
+.size-table td{background:var(--bg-card);}
+.size-calc{background:var(--bg-card);padding:25px;border-radius:var(--radius);margin-top:20px;}
+.size-calc h4{margin-bottom:15px;}
+.size-calc .form-row{display:flex;gap:15px;margin-bottom:15px;flex-wrap:wrap;}
+.size-calc .form-row input{flex:1;min-width:120px;background:var(--bg-tertiary);border:1px solid var(--glass-border);border-radius:8px;padding:10px 14px;color:var(--text-primary);}
+.size-calc .result{padding:15px;background:var(--accent-light);border-radius:8px;color:var(--accent);font-weight:600;}
+
+/* Quick View Modal */
+.quickview-content{display:grid;grid-template-columns:1fr 1fr;gap:30px;}
+.quickview-images{border-radius:var(--radius);overflow:hidden;aspect-ratio:3/4;}
+.quickview-images img{width:100%;height:100%;object-fit:cover;}
+.quickview-info h2{font-size:1.8rem;margin-bottom:10px;}
+.quickview-info .price{font-size:1.5rem;font-weight:700;color:var(--accent);margin-bottom:15px;}
+.quickview-info .desc{margin-bottom:20px;line-height:1.8;}
+.quickview-info .option-group{margin-bottom:15px;}
+.quickview-info .option-group label{font-weight:600;display:block;margin-bottom:8px;}
+.quickview-info .sizes{display:flex;gap:8px;flex-wrap:wrap;}
+.quickview-info .sizes button{width:42px;height:42px;border-radius:8px;background:var(--bg-tertiary);border:1px solid var(--glass-border);color:var(--text-primary);font-weight:600;transition:all var(--transition);}
+.quickview-info .sizes button:hover,.quickview-info .sizes button.selected{background:var(--accent);color:#0A0A0A;border-color:var(--accent);}
+.quickview-info .colors{display:flex;gap:8px;}
+.quickview-info .colors button{width:32px;height:32px;border-radius:50%;border:2px solid transparent;transition:all var(--transition);}
+.quickview-info .colors button:hover,.quickview-info .colors button.selected{border-color:var(--accent);transform:scale(1.15);}
+.quickview-info .add-cart-btn{margin-top:20px;padding:14px 32px;background:var(--accent);color:#0A0A0A;border-radius:8px;font-weight:700;font-size:1rem;width:100%;transition:all var(--transition);}
+.quickview-info .add-cart-btn:hover{background:var(--accent-hover);}
+
+/* Newsletter */
+.newsletter{background:linear-gradient(135deg,var(--accent),var(--accent-hover));padding:60px 0;}
+.newsletter-inner{text-align:center;max-width:600px;margin:0 auto;}
+.newsletter h2{color:#0A0A0A;margin-bottom:10px;}
+.newsletter p{color:rgba(10,10,10,.7);margin-bottom:25px;}
+.newsletter-form{display:flex;gap:10px;max-width:500px;margin:0 auto;}
+.newsletter-form input{flex:1;padding:14px 20px;border-radius:30px;border:none;font-size:1rem;}
+.newsletter-form button{padding:14px 30px;border-radius:30px;background:#0A0A0A;color:var(--accent);font-weight:700;transition:all var(--transition);}
+.newsletter-form button:hover{transform:scale(1.05);}
+
+/* Contact */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;}
+.contact-info h3{margin-bottom:20px;}
+.contact-item{display:flex;gap:15px;margin-bottom:20px;align-items:flex-start;}
+.contact-item .icon{width:50px;height:50px;border-radius:50%;background:var(--accent-light);color:var(--accent);display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0;}
+.contact-item h4{margin-bottom:3px;}
+.contact-form{background:var(--bg-card);padding:30px;border-radius:var(--radius-lg);border:1px solid var(--glass-border);}
+.contact-form .form-group{margin-bottom:15px;}
+.contact-form input,.contact-form textarea{width:100%;background:var(--bg-tertiary);border:1px solid var(--glass-border);border-radius:8px;padding:12px 16px;color:var(--text-primary);transition:border var(--transition);}
+.contact-form input:focus,.contact-form textarea:focus{outline:none;border-color:var(--accent);}
+.contact-form textarea{min-height:120px;resize:vertical;}
+.contact-form .btn{width:100%;justify-content:center;}
+
+/* Footer */
+.footer{background:var(--bg-secondary);padding:60px 0 30px;border-top:1px solid var(--glass-border);}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:40px;}
+.footer-col h4{margin-bottom:20px;color:var(--accent);}
+.footer-col p{margin-bottom:15px;}
+.footer-col ul{list-style:none;}
+.footer-col ul li{margin-bottom:10px;}
+.footer-col ul a{color:var(--text-secondary);transition:color var(--transition);}
+.footer-col ul a:hover{color:var(--accent);}
+.social-links{display:flex;gap:12px;margin-top:15px;}
+.social-links a{width:40px;height:40px;border-radius:50%;background:var(--glass);border:1px solid var(--glass-border);display:flex;align-items:center;justify-content:center;color:var(--text-primary);transition:all var(--transition);}
+.social-links a:hover{background:var(--accent);color:#0A0A0A;border-color:var(--accent);}
+.footer-bottom{text-align:center;padding-top:30px;border-top:1px solid var(--glass-border);color:var(--text-muted);font-size:.85rem;}
+
+/* Toast */
+.toast-container{position:fixed;top:20px;right:20px;z-index:3000;display:flex;flex-direction:column;gap:10px;}
+.toast{padding:15px 25px;border-radius:var(--radius);color:#fff;font-weight:500;display:flex;align-items:center;gap:10px;animation:slideIn .3s ease,slideOut .3s ease 2.7s;box-shadow:var(--shadow);}
+.toast.success{background:var(--success);}
+.toast.error{background:var(--danger);}
+.toast.info{background:var(--accent);color:#0A0A0A;}
+@keyframes slideIn{from{transform:translateX(100%);opacity:0;}to{transform:translateX(0);opacity:1;}}
+@keyframes slideOut{from{opacity:1;}to{opacity:0;transform:translateX(100%);}}
+
+/* Scroll Animations */
+.fade-in{opacity:0;transform:translateY(30px);transition:opacity .6s ease,transform .6s ease;}
+.fade-in.visible{opacity:1;transform:translateY(0);}
+
+/* Fly animation */
+.fly-item{position:fixed;width:30px;height:30px;border-radius:50%;background:var(--accent);z-index:9999;pointer-events:none;transition:all .8s cubic-bezier(.25,.46,.45,.94);}
+
+/* Responsive */
+@media(max-width:1024px){
+.categories-grid{grid-template-columns:repeat(2,1fr);}
+.about-grid{grid-template-columns:1fr;}
+.footer-grid{grid-template-columns:repeat(2,1fr);}
+.quickview-content{grid-template-columns:1fr;}
+.counters{grid-template-columns:repeat(2,1fr);}
+}
+@media(max-width:768px){
+.nav-links{display:none;}
+.hamburger{display:flex;}
+.search-box input{width:150px;}
+.search-box input:focus{width:180px;}
+.hero h1{font-size:2rem;}
+.products-grid{grid-template-columns:repeat(2,1fr);gap:15px;}
+.filters-bar{flex-direction:column;}
+.filter-group{min-width:100%;}
+.contact-grid{grid-template-columns:1fr;}
+.footer-grid{grid-template-columns:1fr;}
+.newsletter-form{flex-direction:column;}
+.counters{grid-template-columns:1fr 1fr;}
+}
+@media(max-width:480px){
+.products-grid{grid-template-columns:1fr;}
+.categories-grid{grid-template-columns:1fr;}
+.counters{grid-template-columns:1fr;}
+.header-inner{flex-wrap:wrap;}
+}
+</style>
+</head>
+<body>
+
+<!-- Announcement Banner -->
+<div class="announcement-banner">
+<div class="marquee">
+<span>🔥 YANGI MAVSUM CHEGIRMALARI - 30% GACHA CHEGIRMA! | 🚚 BEPUL YETKAZIB BERISH 500 000 so'mdan yuqori buyurtmalar uchun | ⭐ 100% ORIGINAL MAHSULOTLAR</span>
+<span>🔥 YANGI MAVSUM CHEGIRMALARI - 30% GACHA CHEGIRMA! | 🚚 BEPUL YETKAZIB BERISH 500 000 so'mdan yuqori buyurtmalar uchun | ⭐ 100% ORIGINAL MAHSULOTLAR</span>
+</div>
+</div>
+
+<!-- Header -->
+<header class="header" id="header">
+<div class="container">
+<div class="header-inner">
+<a href="#" class="logo">GENTLE<span>MAN</span></a>
+<nav class="nav">
+<ul class="nav-links">
+<li><a href="#categories">Kategoriyalar</a></li>
+<li><a href="#products">Mahsulotlar</a></li>
+<li><a href="#wishlist">Sevimlilar</a></li>
+<li><a href="#about">Biz haqimizda</a></li>
+<li><a href="#contact">Aloqa</a></li>
+</ul>
+</nav>
+<div class="header-actions">
+<div class="search-box">
+<input type="text" id="searchInput" placeholder="Qidirish..." autocomplete="off">
+<button aria-label="Qidirish">&#128269;</button>
+</div>
+<button class="icon-btn" id="wishlistBtn" aria-label="Sevimlilar">
+&#9825;
+<span class="badge" id="wishlistBadge" style="display:none;">0</span>
+</button>
+<button class="icon-btn" id="cartBtn" aria-label="Savat">
+&#128722;
+<span class="badge" id="cartBadge" style="display:none;">0</span>
+</button>
+<button class="icon-btn" id="themeToggle" aria-label="Mavzu">&#9790;</button>
+<button class="hamburger" id="hamburger" aria-label="Menyu">
+<span></span><span></span><span></span>
+</button>
+</div>
+</div>
+</div>
+</header>
+
+<!-- Mobile Nav -->
+<div class="mobile-overlay" id="mobileOverlay"></div>
+<div class="mobile-nav" id="mobileNav">
+<ul>
+<li><a href="#categories">Kategoriyalar</a></li>
+<li><a href="#products">Mahsulotlar</a></li>
+<li><a href="#wishlist">Sevimlilar</a></li>
+<li><a href="#about">Biz haqimizda</a></li>
+<li><a href="#contact">Aloqa</a></li>
+</ul>
+</div>
+
+<!-- Hero -->
+<section class="hero" id="hero">
+<div class="hero-bg" id="heroBg"></div>
+<div class="hero-overlay"></div>
+<div class="hero-content">
+<span class="hero-badge">2026 YANGI TO'PLAM</span>
+<h1>Erkaklar Uchun <span class="highlight">Hashamatli</span> Kiyimlar</h1>
+<p>Zamonaviy uslub va yuqori sifatni kashf eting. Har bir erkak o'ziga munosib kiyimni topishi kerak.</p>
+<div class="hero-btns">
+<a href="#products" class="btn btn-primary">Xarid qilish &#10140;</a>
+<a href="#about" class="btn btn-outline">Batafsil &#10148;</a>
+</div>
+</div>
+<div class="scroll-indicator">
+<div class="mouse"></div>
+<span>Pastga suring</span>
+</div>
+</section>
+
+<!-- Categories -->
+<section class="section" id="categories">
+<div class="container">
+<div class="section-header fade-in">
+<h2>Mashhur Kategoriyalar</h2>
+<p>Eng yaxshi kolleksiyalarni o'rganing</p>
+<div class="line"></div>
+</div>
+<div class="categories-grid">
+<div class="category-card fade-in" data-category="kostyumlar">
+<img src="assets/images/cat_suits.jpg" alt="Kostyumlar">
+<div class="overlay"><h3>Kostyumlar</h3><p>45+ mahsulot</p></div>
+</div>
+<div class="category-card fade-in" data-category="ko'ylaklar">
+<img src="assets/images/cat_shirts.jpg" alt="Ko'ylaklar">
+<div class="overlay"><h3>Ko'ylaklar</h3><p>60+ mahsulot</p></div>
+</div>
+<div class="category-card fade-in" data-category="jempellar">
+<img src="assets/images/jempellar.png" alt="Jempellar">
+<div class="overlay"><h3>Jempellar</h3><p>35+ mahsulot</p></div>
+</div>
+<div class="category-card fade-in" data-category="shimlar">
+<img src="assets/images/cat_pants.jpg" alt="Shimlar">
+<div class="overlay"><h3>Shimlar</h3><p>50+ mahsulot</p></div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Products -->
+<section class="section" id="products">
+<div class="container">
+<div class="section-header fade-in">
+<h2>Mahsulotlar Katalogi</h2>
+<p>Barcha mahsulotlarimizni ko'ring va filtrlang</p>
+<div class="line"></div>
+</div>
+<div class="filters-bar fade-in">
+<div class="filter-group">
+<label>Kategoriya</label>
+<select id="filterCategory"><option value="">Barchasi</option><option value="kostyumlar">Kostyumlar</option><option value="ko'ylaklar">Ko'ylaklar</option><option value="jempellar">Jempellar</option><option value="shimlar">Shimlar</option><option value="aksesuarlar">Aksessuarlar</option><option value="paltolar">Paltolar</option></select>
+</div>
+<div class="filter-group">
+<label>Narx (min)</label>
+<input type="number" id="filterPriceMin" placeholder="0" min="0">
+</div>
+<div class="filter-group">
+<label>Narx (max)</label>
+<input type="number" id="filterPriceMax" placeholder="5000000" min="0">
+</div>
+<div class="filter-group">
+<label>O'lcham</label>
+<select id="filterSize"><option value="">Barchasi</option><option value="S">S</option><option value="M">M</option><option value="L">L</option><option value="XL">XL</option><option value="XXL">XXL</option></select>
+</div>
+<div class="filter-group">
+<label>Rang</label>
+<select id="filterColor"><option value="">Barchasi</option><option value="qora">Qora</option><option value="oq">Oq</option><option value="ko'k">Ko'k</option><option value="kulrang">Kulrang</option><option value="jigarrang">Jigarrang</option></select>
+</div>
+<div class="filter-group">
+<label>Saralash</label>
+<select id="sortBy"><option value="default">Standart</option><option value="price-asc">Narx: Arzon</option><option value="price-desc">Narx: Qimmat</option><option value="name">Nom: A-Z</option><option value="rating">Reyting</option></select>
+</div>
+</div>
+<div class="products-grid" id="productsGrid"></div>
+</div>
+</section>
+
+<!-- Wishlist -->
+<section class="section" id="wishlist">
+<div class="container">
+<div class="section-header fade-in">
+<h2>Sevimlilar</h2>
+<p>Siz yoqtirgan mahsulotlar</p>
+<div class="line"></div>
+</div>
+<div id="wishlistContent">
+<div class="wishlist-empty">
+<p>Sevimlilar ro'yxati bo'sh</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- About -->
+<section class="section about" id="about">
+<div class="container">
+<div class="about-grid">
+<div class="about-image fade-in">
+<img src="assets/images/about_man.jpg" alt="Biz haqimizda">
+</div>
+<div class="about-text fade-in">
+<h2>Biz Haqimizda</h2>
+<p>GENTLEMAN - bu erkaklar uchun yuqori sifatli va zamonaviy kiyimlar taqdim etuvchi premium do'kon. Biz 2015-yildan beri mijozlarimizga eng yaxshi mahsulotlarni taklif qilib kelmoqdamiz.</p>
+<p>Bizning maqsadimiz - har bir erkakka o'z uslubini topishda yordam berish. Biz faqat original va sifatli mahsulotlarni sotamiz.</p>
+<a href="#contact" class="btn btn-primary" style="margin-top:20px;">Bog'lanish &#10140;</a>
+</div>
+</div>
+<div class="counters fade-in">
+<div class="counter"><div class="number" data-target="15000">0</div><div class="label">Mijozlar</div></div>
+<div class="counter"><div class="number" data-target="500">0</div><div class="label">Mahsulotlar</div></div>
+<div class="counter"><div class="number" data-target="9">0</div><div class="label">Yillik tajriba</div></div>
+<div class="counter"><div class="number" data-target="50">0</div><div class="label">Brendlar</div></div>
+</div>
+</div>
+</section>
+
+<!-- Reviews -->
+<section class="section reviews" id="reviews">
+<div class="container">
+<div class="section-header fade-in">
+<h2>Mijozlar Fikrlari</h2>
+<p>Bizning mijozlarimiz nima deydi</p>
+<div class="line"></div>
+</div>
+<div class="reviews-carousel fade-in">
+<div class="reviews-track" id="reviewsTrack">
+<div class="review-card">
+<div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+<blockquote>"Juda sifatli mahsulotlar! Kostyum mukammal tikilgan va materiali a'lo darajada. Yetkazib berish ham tez bo'ldi."</blockquote>
+<div class="author">Abdulloh Karimov</div>
+<div class="role">Doimiy mijoz</div>
+</div>
+<div class="review-card">
+<div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+<blockquote>"Bu do'kondan ko'p marta xarid qilganman. Har safar sifat va xizmat yuqori darajada. Hammaga tavsiya qilaman!"</blockquote>
+<div class="author">Sardor Aliyev</div>
+<div class="role">Tadbirkor</div>
+</div>
+<div class="review-card">
+<div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+<blockquote>"Narxlar juda qulay va sifat yuqori. Chegirmalar ham yaxshi. Ko'ylaklar juda chiroyli va qulay."</blockquote>
+<div class="author">Jasur Rahimov</div>
+<div class="role">Dasturchi</div>
+</div>
+<div class="review-card">
+<div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+<blockquote>"O'g'lim uchun kiyim oldim. Juda mamnun bo'ldik. Sifatli material va zamonaviy dizayn. Rahmat GENTLEMAN!"</blockquote>
+<div class="author">Bobur Toshmatov</div>
+<div class="role">O'qituvchi</div>
+</div>
+</div>
+<div class="carousel-controls">
+<button id="prevReview" aria-label="Oldingi">&#10094;</button>
+<button id="nextReview" aria-label="Keyingi">&#10095;</button>
+</div>
+<div class="carousel-dots" id="carouselDots"></div>
+</div>
+</div>
+</section>
+
+<!-- Size Chart -->
+<section class="section" id="sizeChart">
+<div class="container">
+<div class="section-header fade-in">
+<h2>O'lchov Jadvali</h2>
+<p>O'z o'lchamingizni toping</p>
+<div class="line"></div>
+</div>
+<div class="fade-in" style="text-align:center;">
+<button class="btn btn-primary" id="openSizeChart">O'lchov Jadvalini Ko'rish &#128203;</button>
+</div>
+</div>
+</section>
+
+<!-- Newsletter -->
+<section class="newsletter" id="newsletter">
+<div class="container">
+<div class="newsletter-inner fade-in">
+<h2>Yangiliklardan Xabardor Bo'ling</h2>
+<p>Yangi kolleksiyalar va maxsus chegirmalar haqida birinchi bo'lib bilish uchun obuna bo'ling</p>
+<form class="newsletter-form" id="newsletterForm">
+<input type="email" placeholder="Email manzilingiz" required>
+<button type="submit">Obuna bo'lish</button>
+</form>
+</div>
+</div>
+</section>
+
+<!-- Contact -->
+<section class="section" id="contact">
+<div class="container">
+<div class="section-header fade-in">
+<h2>Biz Bilan Bog'laning</h2>
+<p>Savollaringiz bormi? Biz doimo yordam berishga tayyormiz</p>
+<div class="line"></div>
+</div>
+<div class="contact-grid fade-in">
+<div class="contact-info">
+<h3>Aloqa Ma'lumotlari</h3>
+<div class="contact-item">
+<div class="icon">&#128205;</div>
+<div><h4>Manzil</h4><p>Toshkent sh., Chilonzor tumani, 5-mavze</p></div>
+</div>
+<div class="contact-item">
+<div class="icon">&#128222;</div>
+<div><h4>Telefon</h4><p>+998 90 123 45 67</p></div>
+</div>
+<div class="contact-item">
+<div class="icon">&#9993;</div>
+<div><h4>Email</h4><p>info@gentleman.uz</p></div>
+</div>
+<div class="contact-item">
+<div class="icon">&#128337;</div>
+<div><h4>Ish vaqti</h4><p>Dushanba - Shanba: 09:00 - 21:00</p></div>
+</div>
+</div>
+<form class="contact-form" id="contactForm">
+<div class="form-group"><input type="text" placeholder="Ismingiz" required></div>
+<div class="form-group"><input type="email" placeholder="Email" required></div>
+<div class="form-group"><input type="tel" placeholder="Telefon"></div>
+<div class="form-group"><textarea placeholder="Xabaringiz..." required></textarea></div>
+<button type="submit" class="btn btn-primary">Yuborish &#10140;</button>
+</form>
+</div>
+</div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+<div class="container">
+<div class="footer-grid">
+<div class="footer-col">
+<h4>GENTLEMAN</h4>
+<p>Erkaklar uchun premium kiyimlar do'koni. 2015-yildan beri sifatli va zamonaviy kiyimlar taqdim etib kelmoqdamiz.</p>
+<div class="social-links">
+<a href="#" aria-label="Facebook">f</a>
+<a href="#" aria-label="Instagram">&#128247;</a>
+<a href="#" aria-label="Telegram">&#128232;</a>
+<a href="#" aria-label="YouTube">&#9654;</a>
+</div>
+</div>
+<div class="footer-col">
+<h4>Kategoriyalar</h4>
+<ul>
+<li><a href="#products">Kostyumlar</a></li>
+<li><a href="#products">Ko'ylaklar</a></li>
+<li><a href="#products">Jempellar</a></li>
+<li><a href="#products">Shimlar</a></li>
+<li><a href="#products">Paltolar</a></li>
+</ul>
+</div>
+<div class="footer-col">
+<h4>Yordam</h4>
+<ul>
+<li><a href="#sizeChart">O'lchov jadvali</a></li>
+<li><a href="#">Yetkazib berish</a></li>
+<li><a href="#">Qaytarish</a></li>
+<li><a href="#">Ko'p so'raladigan savollar</a></li>
+<li><a href="#contact">Aloqa</a></li>
+</ul>
+</div>
+<div class="footer-col">
+<h4>Kompaniya</h4>
+<ul>
+<li><a href="#about">Biz haqimizda</a></li>
+<li><a href="#">Karera</a></li>
+<li><a href="#">Maxfiylik siyosati</a></li>
+<li><a href="#">Foydalanish shartlari</a></li>
+</ul>
+</div>
+</div>
+<div class="footer-bottom">
+<p>&copy; 2026 GENTLEMAN. Barcha huquqlar himoyalangan.</p>
+</div>
+</div>
+</footer>
+
+<!-- Cart Sidebar -->
+<div class="cart-overlay" id="cartOverlay"></div>
+<div class="cart-sidebar" id="cartSidebar">
+<div class="cart-header">
+<h3>Savat (<span id="cartCount">0</span>)</h3>
+<button class="close-cart" id="closeCart">&times;</button>
+</div>
+<div class="cart-items" id="cartItems">
+<div class="cart-empty">
+<p>Savat bo'sh</p>
+</div>
+</div>
+<div class="cart-footer" id="cartFooter" style="display:none;">
+<div class="promo-row">
+<input type="text" id="promoInput" placeholder="Promo kod">
+<button id="promoBtn">Qo'llash</button>
+</div>
+<div class="discount-info" id="discountInfo" style="display:none;"></div>
+<div class="cart-total">
+<span>Jami:</span>
+<span class="amount" id="cartTotal">0 so'm</span>
+</div>
+<button class="btn btn-primary" id="checkoutBtn">Buyurtma berish &#10140;</button>
+</div>
+</div>
+
+<!-- Quick View Modal -->
+<div class="modal-overlay" id="quickviewModal">
+<div class="modal" style="max-width:900px;">
+<button class="close-modal" id="closeQuickview">&times;</button>
+<div class="quickview-content" id="quickviewContent"></div>
+</div>
+</div>
+
+<!-- Size Chart Modal -->
+<div class="modal-overlay" id="sizeChartModal">
+<div class="modal">
+<button class="close-modal" id="closeSizeChart">&times;</button>
+<h2>O'lchov Jadvali</h2>
+<table class="size-table">
+<thead><tr><th>O'lcham</th><th>Ko'krak (sm)</th><th>Bel (sm)</th><th>Son (sm)</th><th>Yelka (sm)</th></tr></thead>
+<tbody>
+<tr><td>S</td><td>88-92</td><td>74-78</td><td>88-92</td><td>42-43</td></tr>
+<tr><td>M</td><td>92-96</td><td>78-82</td><td>92-96</td><td>43-44</td></tr>
+<tr><td>L</td><td>96-100</td><td>82-86</td><td>96-100</td><td>44-45</td></tr>
+<tr><td>XL</td><td>100-104</td><td>86-90</td><td>100-104</td><td>45-46</td></tr>
+<tr><td>XXL</td><td>104-108</td><td>90-94</td><td>104-108</td><td>46-47</td></tr>
+</tbody>
+</table>
+<div class="size-calc">
+<h4>O'lcham Kalkulyatori</h4>
+<div class="form-row">
+<input type="number" id="calcChest" placeholder="Ko'krak (sm)">
+<input type="number" id="calcWaist" placeholder="Bel (sm)">
+</div>
+<button class="btn btn-primary" id="calcSize" style="margin-bottom:15px;">Hisoblash</button>
+<div class="result" id="calcResult" style="display:none;"></div>
+</div>
+</div>
+</div>
+
+<!-- Success Modal -->
+<div class="modal-overlay" id="successModal">
+<div class="modal" style="max-width:500px;text-align:center;">
+<button class="close-modal" id="closeSuccess">&times;</button>
+<div style="font-size:4rem;margin-bottom:15px;">&#9989;</div>
+<h2 id="successTitle">Muvaffaqiyatli!</h2>
+<p id="successMessage" style="margin-top:10px;"></p>
+<button class="btn btn-primary" id="successCloseBtn" style="margin-top:25px;">Yopish</button>
+</div>
+</div>
+
+<!-- Toast Container -->
+<div class="toast-container" id="toastContainer"></div>
+
+<script>
+// ===== PRODUCT DATA =====
+const products = [
+{id:1,name:"Klassik Qora Kostyum",price:1850000,oldPrice:2200000,category:"kostyumlar",sizes:["S","M","L","XL","XXL"],colors:["qora","ko'k"],images:["assets/images/prod_1.jpg"],rating:4.8,reviewCount:124,isNew:false,isSale:true,badge:"CHEGIRMA",description:"Premium klassik kostyum, 100% jun materialdan tayyorlangan. Ish uchun va maxsus tadbirlar uchun ideal."},
+{id:2,name:"Oq Klassik Ko'ylak",price:350000,oldPrice:null,category:"ko'ylaklar",sizes:["S","M","L","XL"],colors:["oq","ko'k"],images:["assets/images/prod_2.jpg"],rating:4.6,reviewCount:89,isNew:true,isSale:false,badge:"YANGI",description:"Yuqori sifatli paxta materialdan tayyorlangan klassik ko'ylak."},
+{id:3,name:"Kulrang Jemper",price:480000,oldPrice:600000,category:"jempellar",sizes:["M","L","XL","XXL"],colors:["kulrang","qora"],images:["assets/images/prod_3.jpg"],rating:4.5,reviewCount:67,isNew:false,isSale:true,badge:"CHEGIRMA",description:"Issiq va qulay jemper, qish fasli uchun ideal."},
+{id:4,name:"Slim Fit Qora Shim",price:420000,oldPrice:null,category:"shimlar",sizes:["S","M","L","XL"],colors:["qora","ko'k"],images:["https://images.unsplash.com/photo-1473966968600-fa801b869a1a?w=600&q=80"],rating:4.7,reviewCount:156,isNew:true,isSale:false,badge:"YANGI",description:"Zamonaviy slim fit dizayn, har kuni kiyish uchun qulay."},
+{id:5,name:"Ko'k Kostyum Premium",price:2100000,oldPrice:2500000,category:"kostyumlar",sizes:["M","L","XL"],colors:["ko'k","qora"],images:["assets/images/prod_5.jpg"],rating:4.9,reviewCount:203,isNew:false,isSale:true,badge:"CHEGIRMA",description:"Premium sifatli ko'k kostyum, maxsus to'y va tadbirlar uchun."},
+{id:6,name:"Kasual Ko'k Ko'ylak",price:280000,oldPrice:null,category:"ko'ylaklar",sizes:["S","M","L","XL","XXL"],colors:["ko'k","oq"],images:["assets/images/prod_6.jpg"],rating:4.4,reviewCount:78,isNew:true,isSale:false,badge:"YANGI",description:"Kundalik kiyish uchun qulay ko'k ko'ylak."},
+{id:7,name:"Qora Jemper V-Shape",price:520000,oldPrice:null,category:"jempellar",sizes:["S","M","L","XL"],colors:["qora","kulrang"],images:["assets/images/prod_7.jpg"],rating:4.6,reviewCount:92,isNew:false,isSale:false,badge:"",description:"V-shape yoqali zamonaviy jemper."},
+{id:8,name:"Bej Rangli Chino Shim",price:380000,oldPrice:450000,category:"shimlar",sizes:["S","M","L","XL","XXL"],colors:["jigarrang","kulrang"],images:["assets/images/cat_pants.jpg"],rating:4.3,reviewCount:54,isNew:false,isSale:true,badge:"CHEGIRMA",description:"Klassik chino shim, kundalik va ish uchun mos."},
+{id:9,name:"Teri Kamar Premium",price:180000,oldPrice:null,category:"aksesuarlar",sizes:["M","L","XL"],colors:["qora","jigarrang"],images:["https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=600&q=80"],rating:4.7,reviewCount:145,isNew:true,isSale:false,badge:"YANGI",description:"Haqiqiy teridan tayyorlangan premium kamar (belt)."},
+{id:10,name:"Qishki Palto Qora",price:1650000,oldPrice:1950000,category:"paltolar",sizes:["M","L","XL","XXL"],colors:["qora","kulrang"],images:["assets/images/prod_10.jpg"],rating:4.8,reviewCount:167,isNew:false,isSale:true,badge:"CHEGIRMA",description:"Issiq qishki palto, sovuq havoda mukammal himoya."},
+{id:11,name:"Sportiv Kostyum Kulrang",price:890000,oldPrice:null,category:"kostyumlar",sizes:["S","M","L","XL"],colors:["kulrang","qora"],images:["assets/images/cat_suits.jpg"],rating:4.5,reviewCount:88,isNew:true,isSale:false,badge:"YANGI",description:"Sportiv uslubdagi zamonaviy kostyum."},
+{id:12,name:"Linen Yozgi Ko'ylak",price:320000,oldPrice:null,category:"ko'ylaklar",sizes:["S","M","L","XL"],colors:["oq","ko'k"],images:["assets/images/prod_12.jpg"],rating:4.3,reviewCount:45,isNew:false,isSale:false,badge:"",description:"Yozgi yengil linen ko'ylak, issiq kunlar uchun."},
+{id:13,name:"Kashmir Jemper",price:750000,oldPrice:900000,category:"jempellar",sizes:["M","L","XL"],colors:["qora","jigarrang","kulrang"],images:["assets/images/prod_13.jpg"],rating:4.9,reviewCount:201,isNew:false,isSale:true,badge:"CHEGIRMA",description:"Premium kashmir materialdan tayyorlangan jemper."},
+{id:14,name:"Klassik Jinsi Shim",price:450000,oldPrice:null,category:"shimlar",sizes:["S","M","L","XL","XXL"],colors:["ko'k","qora"],images:["https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=600&q=80"],rating:4.6,reviewCount:234,isNew:true,isSale:false,badge:"YANGI",description:"Klassik jinsi shim, har qanday holat uchun mos."},
+{id:15,name:"Soat Aksessuar Premium",price:1200000,oldPrice:1500000,category:"aksesuarlar",sizes:["M","L"],colors:["qora","jigarrang"],images:["https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=600&q=80"],rating:4.8,reviewCount:178,isNew:false,isSale:true,badge:"CHEGIRMA",description:"Premium brend soat, hashamatli dizayn."},
+{id:16,name:"Tvid Palto Jigarrang",price:1400000,oldPrice:null,category:"paltolar",sizes:["M","L","XL","XXL"],colors:["jigarrang","qora"],images:["assets/images/prod_16.jpg"],rating:4.7,reviewCount:98,isNew:true,isSale:false,badge:"YANGI",description:"Tvid materialdan tayyorlangan klassik palto."},
+{id:17,name:"Double-Breasted Kostyum",price:2400000,oldPrice:2800000,category:"kostyumlar",sizes:["M","L","XL"],colors:["qora","ko'k","jigarrang"],images:["assets/images/prod_17.jpg"],rating:4.9,reviewCount:156,isNew:false,isSale:true,badge:"CHEGIRMA",description:"Double-breasted dizayndagi premium kostyum."},
+{id:18,name:"Polo Ko'ylak Yashil",price:250000,oldPrice:null,category:"ko'ylaklar",sizes:["S","M","L","XL","XXL"],colors:["oq","ko'k","qora"],images:["https://images.unsplash.com/photo-1586363104862-3a5e2ab60d99?w=600&q=80"],rating:4.4,reviewCount:67,isNew:true,isSale:false,badge:"YANGI",description:"Kundalik polo ko'ylak, sportiv uslubda."},
+{id:19,name:"Yung Jemper Qizil",price:580000,oldPrice:null,category:"jempellar",sizes:["S","M","L","XL"],colors:["qora","kulrang"],images:["https://images.unsplash.com/photo-1608975321561-176c1b187d24?auto=format&fit=crop&fm=jpg&q=80&w=900"],rating:4.5,reviewCount:89,isNew:false,isSale:false,badge:"",description:"Yung materialdan tayyorlangan issiq jemper."},
+{id:20,name:"Charm Kurtka Qora",price:1350000,oldPrice:1600000,category:"paltolar",sizes:["S","M","L","XL"],colors:["qora","jigarrang"],images:["assets/images/prod_20.jpg"],rating:4.8,reviewCount:189,isNew:false,isSale:true,badge:"CHEGIRMA",description:"Haqiqiy charm kurtka, zamonaviy dizayn."},
+{id:21,name:"Qizil Bog'ich Klassik",price:120000,oldPrice:null,category:"aksesuarlar",sizes:["M","L"],colors:["qora","ko'k"],images:["https://images.unsplash.com/photo-1745270019379-ddd8da719f55?auto=format&fit=crop&fm=jpg&q=80&w=900"],rating:4.6,reviewCount:56,isNew:true,isSale:false,badge:"YANGI",description:"Klassik dizayndagi qizil bog'ich, maxsus tadbirlar uchun."},
+{id:22,name:"Karli Shim Zamonaviy",price:390000,oldPrice:460000,category:"shimlar",sizes:["S","M","L","XL"],colors:["qora","kulrang","ko'k"],images:["https://images.unsplash.com/photo-1517438476312-10d79c077509?w=600&q=80"],rating:4.5,reviewCount:78,isNew:false,isSale:true,badge:"CHEGIRMA",description:"Zamonaviy karli kesimdagi shim (cargo shim)."}
+];
+
+// ===== UTILITY FUNCTIONS =====
+function formatPrice(price) {
+    return price.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " so'm";
+}
+
+function generateStars(rating) {
+    let stars = '';
+    for (let i = 1; i <= 5; i++) {
+        stars += i <= Math.round(rating) ? '&#9733;' : '&#9734;';
+    }
+    return stars;
+}
+
+// ===== STATE MANAGEMENT =====
+let cart = JSON.parse(localStorage.getItem('gentleman_cart') || '[]');
+let wishlist = JSON.parse(localStorage.getItem('gentleman_wishlist') || '[]');
+let currentTheme = localStorage.getItem('gentleman_theme') || 'dark';
+let promoApplied = JSON.parse(localStorage.getItem('gentleman_promo') || 'null');
+let currentReviewIndex = 0;
+let touchStartX = 0;
+
+// ===== CART MANAGER =====
+const cartManager = {
+    save() {
+        localStorage.setItem('gentleman_cart', JSON.stringify(cart));
+        localStorage.setItem('gentleman_promo', JSON.stringify(promoApplied));
+        this.updateUI();
+    },
+    add(product, size, color) {
+        const existing = cart.find(item => item.id === product.id && item.size === size && item.color === color);
+        if (existing) {
+            existing.qty++;
+        } else {
+            cart.push({ id: product.id, name: product.name, price: product.price, image: product.images[0], size, color, qty: 1 });
+        }
+        this.save();
+        showToast('Mahsulot savatga qo\'shildi!', 'success');
+    },
+    remove(index) {
+        cart.splice(index, 1);
+        this.save();
+    },
+    updateQty(index, delta) {
+        cart[index].qty += delta;
+        if (cart[index].qty <= 0) cart.splice(index, 1);
+        this.save();
+    },
+    getTotal() {
+        let total = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+        if (promoApplied) {
+            total = total * (1 - promoApplied.discount / 100);
+        }
+        return Math.round(total);
+    },
+    getCount() {
+        return cart.reduce((sum, item) => sum + item.qty, 0);
+    },
+    updateUI() {
+        const badge = document.getElementById('cartBadge');
+        const count = this.getCount();
+        badge.textContent = count;
+        badge.style.display = count > 0 ? 'flex' : 'none';
+        this.renderCart();
+    },
+    renderCart() {
+        const container = document.getElementById('cartItems');
+        const footer = document.getElementById('cartFooter');
+        const countEl = document.getElementById('cartCount');
+        const totalEl = document.getElementById('cartTotal');
+        const discountInfo = document.getElementById('discountInfo');
+        countEl.textContent = this.getCount();
+        if (cart.length === 0) {
+            container.innerHTML = '<div class="cart-empty"><p>Savat bo\'sh</p></div>';
+            footer.style.display = 'none';
+            return;
+        }
+        footer.style.display = 'block';
+        let html = '';
+        cart.forEach((item, index) => {
+            html += `
+            <div class="cart-item">
+                <img src="${item.image}" alt="${item.name}">
+                <div class="details">
+                    <h4>${item.name}</h4>
+                    <div class="meta">O'lcham: ${item.size} | Rang: ${item.color}</div>
+                    <div class="qty">
+                        <button onclick="cartManager.updateQty(${index},-1)">-</button>
+                        <span>${item.qty}</span>
+                        <button onclick="cartManager.updateQty(${index},1)">+</button>
+                    </div>
+                    <div class="item-price">${formatPrice(item.price * item.qty)}</div>
+                </div>
+                <button class="remove" onclick="cartManager.remove(${index})">&times;</button>
+            </div>`;
+        });
+        container.innerHTML = html;
+        totalEl.textContent = formatPrice(this.getTotal());
+        if (promoApplied) {
+            discountInfo.style.display = 'block';
+            discountInfo.textContent = `Promo: ${promoApplied.code} (-${promoApplied.discount}%)`;
+        } else {
+            discountInfo.style.display = 'none';
+        }
+    }
+};
+
+// ===== WISHLIST MANAGER =====
+const wishlistManager = {
+    save() {
+        localStorage.setItem('gentleman_wishlist', JSON.stringify(wishlist));
+        this.updateUI();
+    },
+    toggle(productId) {
+        const index = wishlist.indexOf(productId);
+        if (index > -1) {
+            wishlist.splice(index, 1);
+            showToast('Sevimlilardan olib tashlandi', 'info');
+        } else {
+            wishlist.push(productId);
+            showToast('Sevimlilarga qo\'shildi!', 'success');
+        }
+        this.save();
+        renderProducts();
+    },
+    isWishlisted(productId) {
+        return wishlist.includes(productId);
+    },
+    updateUI() {
+        const badge = document.getElementById('wishlistBadge');
+        badge.textContent = wishlist.length;
+        badge.style.display = wishlist.length > 0 ? 'flex' : 'none';
+        this.renderWishlist();
+    },
+    renderWishlist() {
+        const container = document.getElementById('wishlistContent');
+        if (wishlist.length === 0) {
+            container.innerHTML = '<div class="wishlist-empty"><p>Sevimlilar ro\'yxati bo\'sh</p></div>';
+            return;
+        }
+        let html = '<div class="wishlist-grid">';
+        wishlist.forEach(id => {
+            const product = products.find(p => p.id === id);
+            if (!product) return;
+            html += `
+            <div class="wishlist-item">
+                <img src="${product.images[0]}" alt="${product.name}">
+                <div class="info">
+                    <h4>${product.name}</h4>
+                    <div class="price">${formatPrice(product.price)}</div>
+                    <div class="actions-row">
+                        <button class="add-cart" onclick="cartManager.add(products.find(p=>p.id===${product.id}),'M','qora')">Savatga</button>
+                        <button class="remove" onclick="wishlistManager.toggle(${product.id})">O'chirish</button>
+                    </div>
+                </div>
+            </div>`;
+        });
+        html += '</div>';
+        container.innerHTML = html;
+    }
+};
+
+// ===== PRODUCT RENDERING =====
+function renderProducts(filteredProducts) {
+    const grid = document.getElementById('productsGrid');
+    const items = filteredProducts || products;
+    if (items.length === 0) {
+        grid.innerHTML = '<div class="no-products"><h3>Mahsulotlar topilmadi</h3><p>Boshqa filtrlarni sinab ko\'ring</p></div>';
+        return;
+    }
+    let html = '';
+    items.forEach(product => {
+        const wishlisted = wishlistManager.isWishlisted(product.id);
+        html += `
+        <div class="product-card fade-in">
+            <div class="image-wrapper">
+                <img src="${product.images[0]}" alt="${product.name}" loading="lazy">
+                ${product.badge ? `<span class="badge ${product.isSale ? 'sale' : 'new'}">${product.badge}</span>` : ''}
+                <div class="actions">
+                    <button class="${wishlisted ? 'wishlisted' : ''}" onclick="wishlistManager.toggle(${product.id})" title="Sevimlilar">${wishlisted ? '&#10084;' : '&#9825;'}</button>
+                    <button onclick="openQuickView(${product.id})" title="Tez ko'rish">&#128065;</button>
+                </div>
+            </div>
+            <div class="info">
+                <div class="category">${product.category}</div>
+                <h4>${product.name}</h4>
+                <div class="rating">
+                    <span class="stars">${generateStars(product.rating)}</span>
+                    <span>(${product.reviewCount})</span>
+                </div>
+                <div class="price">
+                    <span class="current">${formatPrice(product.price)}</span>
+                    ${product.oldPrice ? `<span class="old">${formatPrice(product.oldPrice)}</span>` : ''}
+                </div>
+                <button class="add-cart" onclick="cartManager.add(products.find(p=>p.id===${product.id}),'${product.sizes[0]}','${product.colors[0]}')">Savatga qo'shish</button>
+            </div>
+        </div>`;
+    });
+    grid.innerHTML = html;
+    observeFadeElements();
+}
+
+// ===== FILTER ENGINE =====
+function applyFilters() {
+    const category = document.getElementById('filterCategory').value;
+    const priceMin = parseInt(document.getElementById('filterPriceMin').value) || 0;
+    const priceMax = parseInt(document.getElementById('filterPriceMax').value) || Infinity;
+    const size = document.getElementById('filterSize').value;
+    const color = document.getElementById('filterColor').value.toLowerCase();
+    const sort = document.getElementById('sortBy').value;
+
+    let filtered = products.filter(p => {
+        if (category && p.category !== category) return false;
+        if (p.price < priceMin || p.price > priceMax) return false;
+        if (size && !p.sizes.includes(size)) return false;
+        if (color && !p.colors.some(c => c.toLowerCase().includes(color))) return false;
+        return true;
+    });
+
+    switch (sort) {
+        case 'price-asc': filtered.sort((a, b) => a.price - b.price); break;
+        case 'price-desc': filtered.sort((a, b) => b.price - a.price); break;
+        case 'name': filtered.sort((a, b) => a.name.localeCompare(b.name)); break;
+        case 'rating': filtered.sort((a, b) => b.rating - a.rating); break;
+    }
+
+    renderProducts(filtered);
+}
+
+document.getElementById('filterCategory').addEventListener('change', applyFilters);
+document.getElementById('filterPriceMin').addEventListener('input', debounce(applyFilters, 300));
+document.getElementById('filterPriceMax').addEventListener('input', debounce(applyFilters, 300));
+document.getElementById('filterSize').addEventListener('change', applyFilters);
+document.getElementById('filterColor').addEventListener('change', applyFilters);
+document.getElementById('sortBy').addEventListener('change', applyFilters);
+
+function debounce(fn, delay) {
+    let timer;
+    return function (...args) {
+        clearTimeout(timer);
+        timer = setTimeout(() => fn.apply(this, args), delay);
+    };
+}
+
+// ===== SEARCH =====
+const searchInput = document.getElementById('searchInput');
+let searchHistory = JSON.parse(localStorage.getItem('gentleman_search') || '[]');
+
+searchInput.addEventListener('input', debounce(function () {
+    const query = this.value.toLowerCase().trim();
+    if (!query) { renderProducts(); return; }
+    if (!searchHistory.includes(query)) {
+        searchHistory.unshift(query);
+        if (searchHistory.length > 10) searchHistory.pop();
+        localStorage.setItem('gentleman_search', JSON.stringify(searchHistory));
+    }
+    const filtered = products.filter(p =>
+        p.name.toLowerCase().includes(query) ||
+        p.category.toLowerCase().includes(query) ||
+        p.description.toLowerCase().includes(query)
+    );
+    renderProducts(filtered);
+}, 300));
+
+// ===== THEME TOGGLE =====
+function applyTheme(theme) {
+    document.documentElement.setAttribute('data-theme', theme);
+    currentTheme = theme;
+    localStorage.setItem('gentleman_theme', theme);
+    document.getElementById('themeToggle').textContent = theme === 'dark' ? '\u2600' : '\u263E';
+}
+applyTheme(currentTheme);
+
+document.getElementById('themeToggle').addEventListener('click', () => {
+    applyTheme(currentTheme === 'dark' ? 'light' : 'dark');
+});
+
+// ===== HEADER SCROLL =====
+window.addEventListener('scroll', () => {
+    const header = document.getElementById('header');
+    header.classList.toggle('scrolled', window.scrollY > 50);
+});
+
+// ===== HERO PARALLAX =====
+window.addEventListener('scroll', () => {
+    const heroBg = document.getElementById('heroBg');
+    if (heroBg) {
+        heroBg.style.transform = `translateY(${window.scrollY * 0.4}px)`;
+    }
+});
+
+// ===== HAMBURGER MENU =====
+const hamburger = document.getElementById('hamburger');
+const mobileNav = document.getElementById('mobileNav');
+const mobileOverlay = document.getElementById('mobileOverlay');
+
+hamburger.addEventListener('click', () => {
+    hamburger.classList.toggle('active');
+    mobileNav.classList.toggle('active');
+    mobileOverlay.classList.toggle('active');
+});
+
+mobileOverlay.addEventListener('click', () => {
+    hamburger.classList.remove('active');
+    mobileNav.classList.remove('active');
+    mobileOverlay.classList.remove('active');
+});
+
+document.querySelectorAll('.mobile-nav a').forEach(link => {
+    link.addEventListener('click', () => {
+        hamburger.classList.remove('active');
+        mobileNav.classList.remove('active');
+        mobileOverlay.classList.remove('active');
+    });
+});
+
+// ===== CART SIDEBAR =====
+const cartBtn = document.getElementById('cartBtn');
+const cartSidebar = document.getElementById('cartSidebar');
+const cartOverlay = document.getElementById('cartOverlay');
+const closeCart = document.getElementById('closeCart');
+
+cartBtn.addEventListener('click', () => {
+    cartSidebar.classList.add('active');
+    cartOverlay.classList.add('active');
+});
+
+function closeCartSidebar() {
+    cartSidebar.classList.remove('active');
+    cartOverlay.classList.remove('active');
+}
+
+closeCart.addEventListener('click', closeCartSidebar);
+cartOverlay.addEventListener('click', closeCartSidebar);
+
+// ===== QUICK VIEW MODAL =====
+function openQuickView(productId) {
+    const product = products.find(p => p.id === productId);
+    if (!product) return;
+    const modal = document.getElementById('quickviewModal');
+    const content = document.getElementById('quickviewContent');
+    content.innerHTML = `
+    <div class="quickview-images"><img src="${product.images[0]}" alt="${product.name}"></div>
+    <div class="quickview-info">
+        <h2>${product.name}</h2>
+        <div class="rating" style="margin:10px 0;">
+            <span class="stars">${generateStars(product.rating)}</span>
+            <span>(${product.reviewCount} sharh)</span>
+        </div>
+        <div class="price">${formatPrice(product.price)} ${product.oldPrice ? `<span style="text-decoration:line-through;color:var(--text-muted);font-size:1rem;margin-left:10px;">${formatPrice(product.oldPrice)}</span>` : ''}</div>
+        <p class="desc">${product.description}</p>
+        <div class="option-group">
+            <label>O'lcham:</label>
+            <div class="sizes" id="qvSizes">
+                ${product.sizes.map((s, i) => `<button class="${i === 0 ? 'selected' : ''}" data-size="${s}">${s}</button>`).join('')}
+            </div>
+        </div>
+        <div class="option-group">
+            <label>Rang:</label>
+            <div class="colors" id="qvColors">
+                ${product.colors.map((c, i) => `<button style="background:${getColorCode(c)}" class="${i === 0 ? 'selected' : ''}" data-color="${c}" title="${c}"></button>`).join('')}
+            </div>
+        </div>
+        <button class="add-cart-btn" id="qvAddCart">Savatga qo'shish</button>
+    </div>`;
+    modal.classList.add('active');
+    document.querySelectorAll('#qvSizes button').forEach(btn => {
+        btn.addEventListener('click', () => {
+            document.querySelectorAll('#qvSizes button').forEach(b => b.classList.remove('selected'));
+            btn.classList.add('selected');
+        });
+    });
+    document.querySelectorAll('#qvColors button').forEach(btn => {
+        btn.addEventListener('click', () => {
+            document.querySelectorAll('#qvColors button').forEach(b => b.classList.remove('selected'));
+            btn.classList.add('selected');
+        });
+    });
+    document.getElementById('qvAddCart').addEventListener('click', () => {
+        const size = document.querySelector('#qvSizes .selected')?.dataset.size || product.sizes[0];
+        const color = document.querySelector('#qvColors .selected')?.dataset.color || product.colors[0];
+        cartManager.add(product, size, color);
+        closeQuickView();
+    });
+}
+
+function getColorCode(color) {
+    const map = { 'qora': '#1a1a1a', 'oq': '#f5f5f5', 'ko\'k': '#2c3e50', 'kulrang': '#7f8c8d', 'jigarrang': '#8B4513', 'qizil': '#c0392b' };
+    return map[color] || '#333';
+}
+
+function closeQuickView() {
+    document.getElementById('quickviewModal').classList.remove('active');
+}
+
+document.getElementById('closeQuickview').addEventListener('click', closeQuickView);
+document.getElementById('quickviewModal').addEventListener('click', (e) => {
+    if (e.target === e.currentTarget) closeQuickView();
+});
+
+// ===== SIZE CHART MODAL =====
+document.getElementById('openSizeChart').addEventListener('click', () => {
+    document.getElementById('sizeChartModal').classList.add('active');
+});
+
+document.getElementById('closeSizeChart').addEventListener('click', () => {
+    document.getElementById('sizeChartModal').classList.remove('active');
+});
+
+document.getElementById('sizeChartModal').addEventListener('click', (e) => {
+    if (e.target === e.currentTarget) e.currentTarget.classList.remove('active');
+});
+
+document.getElementById('calcSize').addEventListener('click', () => {
+    const chest = parseInt(document.getElementById('calcChest').value) || 0;
+    const waist = parseInt(document.getElementById('calcWaist').value) || 0;
+    const result = document.getElementById('calcResult');
+    if (!chest && !waist) {
+        result.style.display = 'block';
+        result.textContent = 'Iltimos, o\'lchovlarni kiriting';
+        return;
+    }
+    let size = 'M';
+    if (chest >= 104 || waist >= 90) size = 'XXL';
+    else if (chest >= 100 || waist >= 86) size = 'XL';
+    else if (chest >= 96 || waist >= 82) size = 'L';
+    else if (chest >= 92 || waist >= 78) size = 'M';
+    else size = 'S';
+    result.style.display = 'block';
+    result.textContent = `Sizning o'lchamingiz: ${size}`;
+});
+
+// ===== REVIEWS CAROUSEL =====
+const reviewsTrack = document.getElementById('reviewsTrack');
+const totalReviews = reviewsTrack.children.length;
+const dotsContainer = document.getElementById('carouselDots');
+
+for (let i = 0; i < totalReviews; i++) {
+    const dot = document.createElement('div');
+    dot.className = `dot${i === 0 ? ' active' : ''}`;
+    dot.addEventListener('click', () => goToReview(i));
+    dotsContainer.appendChild(dot);
+}
+
+function goToReview(index) {
+    currentReviewIndex = ((index % totalReviews) + totalReviews) % totalReviews;
+    reviewsTrack.style.transform = `translateX(-${currentReviewIndex * 100}%)`;
+    document.querySelectorAll('.carousel-dots .dot').forEach((d, i) => {
+        d.classList.toggle('active', i === currentReviewIndex);
+    });
+}
+
+document.getElementById('prevReview').addEventListener('click', () => goToReview(currentReviewIndex - 1));
+document.getElementById('nextReview').addEventListener('click', () => goToReview(currentReviewIndex + 1));
+
+// Touch support
+reviewsTrack.addEventListener('touchstart', (e) => { touchStartX = e.touches[0].clientX; }, { passive: true });
+reviewsTrack.addEventListener('touchend', (e) => {
+    const diff = touchStartX - e.changedTouches[0].clientX;
+    if (Math.abs(diff) > 50) {
+        if (diff > 0) goToReview(currentReviewIndex + 1);
+        else goToReview(currentReviewIndex - 1);
+    }
+});
+
+// Auto-play
+setInterval(() => goToReview(currentReviewIndex + 1), 6000);
+
+// ===== PROMO CODES =====
+const promoCodes = {
+    'SALE10': { discount: 10 },
+    'VOGUE20': { discount: 20 },
+    'NEW30': { discount: 30 }
+};
+
+document.getElementById('promoBtn').addEventListener('click', () => {
+    const input = document.getElementById('promoInput');
+    const code = input.value.trim().toUpperCase();
+    if (promoCodes[code]) {
+        promoApplied = { code, discount: promoCodes[code].discount };
+        cartManager.save();
+        showToast(`Promo kod qo'llandi! -${promoCodes[code].discount}% chegirma`, 'success');
+        input.value = '';
+    } else {
+        showToast('Noto\'g\'ri promo kod', 'error');
+    }
+});
+
+// ===== CHECKOUT =====
+document.getElementById('checkoutBtn').addEventListener('click', () => {
+    if (cart.length === 0) return;
+    closeCartSidebar();
+    showSuccessModal('Buyurtma qabul qilindi!', `Jami: ${formatPrice(cartManager.getTotal())}. Tez orada siz bilan bog'lanamiz.`);
+    cart = [];
+    promoApplied = null;
+    cartManager.save();
+});
+
+// ===== SUCCESS MODAL =====
+function showSuccessModal(title, message) {
+    document.getElementById('successTitle').textContent = title;
+    document.getElementById('successMessage').textContent = message;
+    document.getElementById('successModal').classList.add('active');
+}
+
+document.getElementById('closeSuccess').addEventListener('click', () => {
+    document.getElementById('successModal').classList.remove('active');
+});
+
+document.getElementById('successCloseBtn').addEventListener('click', () => {
+    document.getElementById('successModal').classList.remove('active');
+});
+
+document.getElementById('successModal').addEventListener('click', (e) => {
+    if (e.target === e.currentTarget) e.currentTarget.classList.remove('active');
+});
+
+// ===== TOAST NOTIFICATIONS =====
+function showToast(message, type = 'info') {
+    const container = document.getElementById('toastContainer');
+    const toast = document.createElement('div');
+    toast.className = `toast ${type}`;
+    toast.innerHTML = `<span>${message}</span>`;
+    container.appendChild(toast);
+    setTimeout(() => toast.remove(), 3000);
+}
+
+// ===== CART FLY ANIMATION =====
+document.addEventListener('click', (e) => {
+    if (e.target.classList.contains('add-cart') || e.target.id === 'qvAddCart') {
+        const btn = e.target;
+        const rect = btn.getBoundingClientRect();
+        const cartRect = document.getElementById('cartBtn').getBoundingClientRect();
+        const fly = document.createElement('div');
+        fly.className = 'fly-item';
+        fly.style.left = rect.left + rect.width / 2 - 15 + 'px';
+        fly.style.top = rect.top + 'px';
+        document.body.appendChild(fly);
+        requestAnimationFrame(() => {
+            fly.style.left = cartRect.left + cartRect.width / 2 - 15 + 'px';
+            fly.style.top = cartRect.top + 'px';
+            fly.style.opacity = '0';
+            fly.style.transform = 'scale(0.2)';
+        });
+        setTimeout(() => fly.remove(), 800);
+    }
+});
+
+// ===== SCROLL ANIMATIONS =====
+function observeFadeElements() {
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+    document.querySelectorAll('.fade-in:not(.visible)').forEach(el => observer.observe(el));
+}
+
+// ===== COUNTER ANIMATIONS =====
+function animateCounters() {
+    const counters = document.querySelectorAll('.counter .number');
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const target = parseInt(entry.target.dataset.target);
+                let current = 0;
+                const increment = target / 60;
+                const timer = setInterval(() => {
+                    current += increment;
+                    if (current >= target) {
+                        entry.target.textContent = target.toLocaleString() + '+';
+                        clearInterval(timer);
+                    } else {
+                        entry.target.textContent = Math.floor(current).toLocaleString();
+                    }
+                }, 30);
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.5 });
+
+    counters.forEach(counter => observer.observe(counter));
+}
+
+// ===== CATEGORY FILTER CLICK =====
+document.querySelectorAll('.category-card').forEach(card => {
+    card.addEventListener('click', () => {
+        const category = card.dataset.category;
+        document.getElementById('filterCategory').value = category;
+        applyFilters();
+        document.getElementById('products').scrollIntoView({ behavior: 'smooth' });
+    });
+});
+
+// ===== WISHLIST BUTTON =====
+document.getElementById('wishlistBtn').addEventListener('click', () => {
+    document.getElementById('wishlist').scrollIntoView({ behavior: 'smooth' });
+});
+
+// ===== NEWSLETTER FORM =====
+document.getElementById('newsletterForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    showSuccessModal('Obuna muvaffaqiyatli!', 'Yangiliklar va chegirmalar haqida email orqali xabardor bo\'lasiz.');
+    e.target.reset();
+});
+
+// ===== CONTACT FORM =====
+document.getElementById('contactForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    showSuccessModal('Xabar yuborildi!', 'Tez orada siz bilan bog\'lanamiz. Rahmat!');
+    e.target.reset();
+});
+
+// ===== SMOOTH SCROLL FOR NAV LINKS =====
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+            e.preventDefault();
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+    });
+});
+
+// ===== INITIALIZATION =====
+function init() {
+    renderProducts();
+    cartManager.updateUI();
+    wishlistManager.updateUI();
+    observeFadeElements();
+    animateCounters();
+}
+
+init();
+</script>
+</body>
+</html>
